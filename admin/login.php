@@ -1,0 +1,6 @@
+<?php
+require_once '../includes/db.php';require_once '../includes/functions.php';
+if(is_admin()){header('Location: dashboard.php');exit;}$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$email=trim($_POST['email']??'');$password=$_POST['password']??'';$s=$pdo->prepare("SELECT id,name,email,password_hash FROM admins WHERE email=?");$s->execute([$email]);$admin=$s->fetch();if($admin&&password_verify($password,$admin['password_hash'])){session_regenerate_id(true);$_SESSION['admin_id']=$admin['id'];$_SESSION['admin_name']=$admin['name'];header('Location: dashboard.php');exit;}else{$error='Email or password is incorrect.';}}
+$pageTitle='Studio Login — Étoile';require '../includes/header.php';
+?><section class="admin-login"><div class="admin-card"><p class="eyebrow">ÉTOILE STUDIO</p><h1>Welcome <em>back.</em></h1><p>Sign in to curate your gallery.</p><?php if($error): ?><div class="error-box"><?= e($error) ?></div><?php endif; ?><form method="post" class="checkout-form"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" required></label><button class="button button-dark full-button">Sign in ↗</button></form></div></section><?php require '../includes/footer.php'; ?>

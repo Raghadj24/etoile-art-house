@@ -1,0 +1,3 @@
+</main>
+<footer class="site-footer" id="contact"><div class="footer-top"><div><a class="brand brand-light" href="index.php"><span class="brand-mark">✳</span><span>ÉTOILE<small>THE ART HOUSE</small></span></a><p>Art for the spaces we call home.</p></div><div><h4>Explore</h4><a href="gallery.php">All paintings</a><a href="index.php#story">Our story</a><a href="cart.php">Your bag</a></div><div><h4>Get in touch</h4><a href="mailto:hello@etoile.example">hello@etoile.example</a><p>For artwork and order enquiries.</p></div></div><div class="footer-bottom"><span>© <?= date('Y') ?> Étoile Art House</span><span>Made with a love for art ✦</span><a href="admin/login.php">Studio login</a></div></footer>
+<script src="assets/js/app.js"></script></body></html>
